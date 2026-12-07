@@ -20,6 +20,8 @@ header { margin-bottom: 24px; }
 h1 { margin: 6px 0 8px; font-size: 36px; letter-spacing: -.035em; }
 header p, .note p { color: var(--muted); line-height: 1.6; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 8px 24px; box-shadow: 0 18px 50px rgb(15 23 42 / 8%); }
+#settingsFields { border: 0; margin: 0; padding: 0; min-width: 0; }
+#settingsFields:disabled :is(button, input, textarea) { opacity: .6; cursor: not-allowed; }
 .toggle-row, .field { display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--border); }
 .toggle-row { align-items: center; cursor: pointer; }
 .toggle-row span { display: grid; gap: 5px; }
@@ -34,7 +36,9 @@ textarea { resize: vertical; min-height: 130px; }
 .primary, .secondary { border-radius: 10px; padding: 10px 14px; cursor: pointer; font-weight: 700; }
 .primary { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
 .secondary { border: 1px solid var(--border); background: transparent; color: var(--text); }
-#saveStatus { margin-left: auto; color: var(--muted); font-size: 13px; }
+.settings-feedback { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.settings-feedback:not(:has(#saveStatus:empty)) { padding-bottom: 16px; }
+#saveStatus { color: var(--muted); font-size: 13px; }
 .note { margin-top: 20px; padding: 0 4px; }
 .note h2 { font-size: 16px; margin-bottom: 4px; }
 .note p { margin-top: 0; font-size: 14px; }
