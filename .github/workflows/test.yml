@@ -32,11 +32,7 @@ jobs:
         run: npm test
 
       - name: Build installable archive
-        run: |
-          mkdir -p dist
-          zip -r dist/tab-optimize.zip \
-            manifest.json background popup options shared icons \
-            -x '*.DS_Store'
+        run: npm run package
 
       - name: Upload extension archive
         uses: actions/upload-artifact@v4

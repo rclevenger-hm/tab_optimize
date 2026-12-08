@@ -68,7 +68,7 @@ npm run check
 
 `npm run check` validates the Manifest V3 package, checks JavaScript syntax and local HTML references, and runs the Node test suite.
 
-GitHub Actions executes the same checks on `dev`, `main`, and pull requests to `main`. CI also produces an installable `tab-optimize.zip` artifact.
+GitHub Actions executes the same checks on `dev`, `main`, and pull requests to `main`. CI also produces an installable `tab-optimize.zip` artifact. Run `npm run package` in a Git checkout to make the same archive at `dist/tab-optimize.zip`. It packages the checked-out commit, not uncommitted edits or untracked files. Unzip the archive and select its extracted directory with **Load unpacked**.
 
 ## Project layout
 
@@ -78,7 +78,7 @@ options/      Settings page
 popup/        Toolbar dashboard
 shared/       Pure settings/eligibility logic
 icons/        Extension icons
-scripts/      Package validation
+scripts/      Package validation and ZIP build
 tests/        Node test suite
 ```
 
