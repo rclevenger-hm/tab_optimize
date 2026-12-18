@@ -44,6 +44,16 @@ async function refreshStatus() {
   elements.wakeButton.disabled = !status.canWakeLastBatch;
 }
 
+async function refreshAfterAction(fallbackCanWake) {
+  try {
+    await refreshStatus();
+  } catch (error) {
+    // The action already reported its outcome; only the dashboard refresh failed.
+    if (fallbackCanWake !== undefined) elements.wakeButton.disabled = !fallbackCanWake;
+    elements.resultMessage.textContent += ` Status could not refresh: ${error.message}`;
+  }
+}
+
 async function runOptimization() {
   elements.resultMessage.textContent = '';
   setBusy(elements.optimizeButton, true, 'Optimizing…', 'Suspend background tabs');
@@ -53,7 +63,7 @@ async function runOptimization() {
     elements.resultMessage.textContent = result.suspended === 1
       ? '1 background tab suspended.'
       : `${result.suspended} background tabs suspended.`;
-    await refreshStatus();
+    await refreshAfterAction(result.suspended > 0 ? true : undefined);
   } catch (error) {
     elements.resultMessage.textContent = `Could not optimize: ${error.message}`;
   } finally {
@@ -75,7 +85,7 @@ async function wakeLastBatch() {
         ? ' 1 tab could not be restored. Try Wake last batch again.'
         : ` ${result.failed} tabs could not be restored. Try Wake last batch again.`;
     }
-    await refreshStatus();
+    await refreshAfterAction(result.failed > 0);
   } catch (error) {
     elements.resultMessage.textContent = `Could not restore tabs: ${error.message}`;
     elements.wakeButton.disabled = false;
